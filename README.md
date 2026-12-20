@@ -18,3 +18,9 @@ Non-root Android AppLock utility (`com.MoonLocker.privacy.modelock`) built with 
 ## Notes & Limitations
 - Disable **Device Admin** in Settings before major APK rebuilds or signature changes.
 - Keep **Wireless/USB debugging** off when not testing; this does not block authorized ADB/Shizuku shell commands, Safe Mode, or OS resets.
+<img width="1080" height="2340" alt="Screenshot_20261220_220928_MoonLocker" src="https://github.com/user-attachments/assets/6632efb2-4bbf-4a0c-b7d5-f61fdcbf0eba" />
+
+<img width="1080" height="2340" alt="Screenshot_20261220_220935_MoonLocker" src="https://github.com/user-attachments/assets/c075bc8b-a298-4e67-b5c9-3a517de78740" />
+
+<img width="1080" height="2340" alt="Screenshot_20261220_220941_MoonLocker" src="https://github.com/user-attachments/assets/051fd0c8-c0d9-492e-a595-08a1b5468ad6" />
+
