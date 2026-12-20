@@ -13,7 +13,7 @@ Non-root Android AppLock utility (`com.MoonLocker.privacy.modelock`) built with 
 2. Open **MoonLocker** and set your pattern.
 3. Enable **Accessibility** for MoonLocker in Android Settings.
 4. Enable **Device Admin** when prompted.
-5. Lock sensitive apps, browsers (Chrome, Google), stores (Play Store, F-Droid, Sketchub), file managers, and **Settings**.
+5. Lock sensitive apps, browsers (Chrome, Google, DuckDuckGo, Samsung Browser), stores (Play Store, F-Droid, Sketchub, Orion store, Aurora Store), file managers, and **Settings**.
 
 ## Notes & Limitations
 - Disable **Device Admin** in Settings before major APK rebuilds or signature changes.
