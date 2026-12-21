@@ -3,9 +3,11 @@ repo_name: "MoonLocker F-Droid Repo"
 repo_description: "Official F-Droid repository for MoonLocker."
 
 keystore: keystore.jks
-keystorepass: "162829"
-keypass: "162829"
+keystorepass: "123456"
+keypass: "123456"
+repo_keyalias: "fdroid"
 keydname: "CN=MoonLocker, OU=Dev, O=MoonLocker, L=Internet, S=Internet, C=US"
 
 unsafe_apks: true
 allow_disabled_algorithms: true
+
