@@ -1,10 +1,11 @@
-name: Build F-Droid Repo
+name: F-Droid Repo Bot
 
 on:
+  release:
+    types: [published]
   push:
     branches: [ main ]
     paths:
-      - 'fdroid/repo/*.apk'
       - 'fdroid/config.yml'
       - '.github/workflows/fdroid.yml'
   workflow_dispatch:
@@ -13,7 +14,7 @@ permissions:
   contents: write
 
 jobs:
-  build-repo:
+  fdroid-bot:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,22 +28,41 @@ jobs:
       - name: Install dependencies and fdroidserver
         run: |
           sudo apt-get update
-          sudo apt-get install -y openjdk-17-jdk-headless apksigner git rsync
+          sudo apt-get install -y openjdk-17-jdk-headless apksigner git rsync curl jq
           pip install fdroidserver
 
-      - name: Initialize and update F-Droid repo
+      - name: Fetch latest MoonLocker APK from Releases
+        working-directory: ./fdroid/repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .
+          # Downloads the first .apk found in the latest GitHub Release
+          ASSET_URL=$(curl -s -H "Authorization: token $GITHUB_TOKEN" \
+            "https://github.com" \
+
+            | jq -r '.assets[] | select(.name | endswith(".apk")) | .browser_download_url' | head -n 1)
+          
+          if [ -n "$ASSET_URL" ] && [ "$ASSET_URL" != "null" ]; then
+            echo "Downloading $ASSET_URL..."
+            curl -L -o MoonLocker.apk "$ASSET_URL"
+          else
+            echo "No APK found in latest release, skipping download."
+          fi
+
+      - name: Build and sign F-Droid index
         working-directory: ./fdroid
         run: |
-          mkdir -p repo
           if [ ! -f keystore.jks ]; then
             keytool -genkey -v -keystore keystore.jks -alias fdroid -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=MoonLocker, OU=Dev, O=MoonLocker, L=Internet, S=Internet, C=US"
           fi
           fdroid update --create-metadata --nosign || fdroid update --create-metadata
           fdroid signindex
 
-      - name: Commit and push updated index
+      - name: Commit and push as GitHub Bot
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add fdroid/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update F-Droid repository index" && git push)
+          git diff --quiet && git diff-staged --quiet || (git commit -m "🤖 Bot: Update MoonLocker F-Droid index" && git push)
+
