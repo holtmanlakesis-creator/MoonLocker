@@ -1,0 +1,48 @@
+name: Build F-Droid Repo
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'fdroid/repo/*.apk'
+      - 'fdroid/config.yml'
+      - '.github/workflows/fdroid.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-repo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies and fdroidserver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk-headless apksigner git rsync
+          pip install fdroidserver
+
+      - name: Initialize and update F-Droid repo
+        working-directory: ./fdroid
+        run: |
+          mkdir -p repo
+          if [ ! -f keystore.jks ]; then
+            keytool -genkey -v -keystore keystore.jks -alias fdroid -keyalg RSA -keysize 2048 -validity 10000 -storepass 123456 -keypass 123456 -dname "CN=MoonLocker, OU=Dev, O=MoonLocker, L=Internet, S=Internet, C=US"
+          fi
+          fdroid update --create-metadata --nosign || fdroid update --create-metadata
+          fdroid signindex
+
+      - name: Commit and push updated index
+        run: |
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+          git add fdroid/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update F-Droid repository index" && git push)
