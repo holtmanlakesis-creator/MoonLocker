@@ -1,0 +1,11 @@
+repo_url: "https://github.io"
+repo_name: "MoonLocker F-Droid Repo"
+repo_description: "Official F-Droid repository for MoonLocker."
+
+keystore: keystore.jks
+keystorepass: "162829"
+keypass: "162829"
+keydname: "CN=MoonLocker, OU=Dev, O=MoonLocker, L=Internet, S=Internet, C=US"
+
+unsafe_apks: true
+allow_disabled_algorithms: true
