@@ -1,11 +1,18 @@
 AuthorName: 'Holtmanlakesis-creator'
 Categories:
-- fdroid
-- App Manager
-- Privacy
+  - System
+  - Security
 CurrentVersionCode: 2147483647
-IssueTracker: ''
+IssueTracker: 'https://github.com'
 Name: MoonLocker
-SourceCode: ''
-Summary: ''
+SourceCode: 'https://github.com'
+Summary: 'Non-root Android AppLock with pattern lock, cooldown, and uninstall guard.'
 WebSite: 'https://github.com/holtmanlakesis-creator/MoonLocker'
+Description: |
+  MoonLocker is a non-root Android AppLock utility built with pattern verification, screen capture protection, and layered security guards.
+
+  Features:
+  * App Lock Gate: Intercepts locked apps and requires pattern verification before opening.
+  * Brute-Force Cooldown: Enforces a 30-second lockout after 5 failed pattern attempts.
+  * Uninstall Guard: Uses Device Admin protection to block casual uninstalls.
+
